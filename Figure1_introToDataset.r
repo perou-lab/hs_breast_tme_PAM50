@@ -5,8 +5,6 @@ library(ComplexHeatmap)
 library(ctc)
 library(circlize)
 
-# functions
-# Median centering gene expression matrix
 medianCtr<-function(x){
   annAll <- dimnames(x)
   medians <- apply(x,1,median,na.rm=T)
@@ -15,7 +13,6 @@ medianCtr<-function(x){
   return(x)
 }
 
-SeuratObject <- "human_scrnaseq_132_cca_dataset"
 colorBrewer_5 <- c('#e41a1c','#377eb8','#4daf4a','#984ea3', 'grey')
 colorBrewer_6 <- c('#e41a1c','#377eb8','#4daf4a','#984ea3','#ff7f00', 'grey')
 colorBrewer_7 <- c('#a6cee3','#1f78b4','#b2df8a','#33a02c','#fb9a99','#e31a1c', 'grey')
