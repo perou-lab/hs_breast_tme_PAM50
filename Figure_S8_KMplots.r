@@ -2,6 +2,12 @@ set.seed(1)
 
 library(survminer)
 library(survival)
+library(devtools)
+load_all("Breast-Cancer-Modules") ### Github repository at github.com/perou-lab/Breast-Cancer-Modules
+
+scanb <- read.table("SCAN-B_6329_salmon_gene_normalized.matrix.tsv", header = T, sep = "\t", check.names = F, row.names = 1)
+mods_scanb <- calculate_modules(scanb) ### from Breast-Cancer-Modules
+write.table(mods_scanb, "SCAN-B_6329_Breast_Cancer_Modules.txt", quote = F, sep = "\t", col.names = NA)
 
 mod_matrix_original <- read.table("SCAN-B_6329_Breast_Cancer_Modules.txt", header = T, sep = "\t", check.names = F, row.names = 1)
 metadata_original <- read.table("SCAN-B_6329_Clinical_Data.txt", header = T, sep = "\t", check.names = F)
