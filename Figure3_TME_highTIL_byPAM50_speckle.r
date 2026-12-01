@@ -22,6 +22,7 @@ colnames(human_scrnaseq_132_pseudo) <- gsub("g", "", colnames(human_scrnaseq_132
 length(intersect(colnames(human_scrnaseq_132_pseudo), scRNAseq_metadata$Sample))
 
 sig_list <- read.table("YJC_TILs_TLS_manuscript_10histoSigs.txt", sep = "\t", header = T, stringsAsFactors =  FALSE)
+# this is S_Table 3 from publication PMID 39956271
 
 x_sig <- as.matrix(colMedians(as.matrix(human_scrnaseq_132_pseudo[rownames(human_scrnaseq_132_pseudo) %in% sig_list$TIL,]), na.rm = T))
 colnames(x_sig)[1] <- "TIL"
