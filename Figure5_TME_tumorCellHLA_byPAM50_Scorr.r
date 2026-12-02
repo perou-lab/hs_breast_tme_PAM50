@@ -24,10 +24,9 @@ cellType_proportions_minor_pct <- cbind(scRNAseq_metadata, cellType_proportions_
 cellType_proportions_minor_pct_n73 <- cellType_proportions_minor_pct[which(cellType_proportions_minor_pct$n73_filtered == T),]
 
 ### use tumor cell pseudobulk to calculate tumor cell HLA-A median bins
-pseudo_132_processed_tumorCells <- read.table("pseudo_combined_tumorCells_UQN_log2_dwdadj.txt", header = T, sep = "\t", row.names = 1, check.names = F)
+pseudo_132_processed_tumorCells <- read.table("pseudo_combined_tumorCells_UQN_log2_dwdadj_colstd.txt", header = T, sep = "\t", row.names = 1, check.names = F)
 colnames(pseudo_132_processed_tumorCells) <- sub("g", "", colnames(pseudo_132_processed_tumorCells))
 colnames(pseudo_132_processed_tumorCells) <- gsub("\\.", "_", colnames(pseudo_132_processed_tumorCells))
-pseudo_132_processed_tumorCells <- scale(pseudo_132_processed_tumorCells)
 length(intersect(colnames(pseudo_132_processed_tumorCells), scRNAseq_metadata$Sample))
 pseudo_132_processed_tumorCells <- as.matrix(pseudo_132_processed_tumorCells)
 pseudo_132_processed_tumorCells_n73 <- pseudo_132_processed_tumorCells[,colnames(pseudo_132_processed_tumorCells) %in%

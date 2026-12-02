@@ -147,13 +147,12 @@ ggarrange(UMAP_T_NK_cells, UMAP_B_Plasma, UMAP_Myeloid, UMAP_Fibroblasts, UMAP_E
 pseudo_metadata <- read.table("Hs_scRNAseq_TME_manuscript/S_Tables_manuscript/S_Table_scRNAseq_metadata_bySample.txt", header = T, sep = "\t", check.names = F)
 pseudo_metadata_n73 <- pseudo_metadata[is.na(pseudo_metadata$n73_filtered) == F,]
 
-pseudo_tumorCell <- read.table("pseudo_combined_tumorCells_UQN_log2_dwdadj.txt", header = T, sep = "\t", row.names = 1, check.names = F)
+pseudo_tumorCell <- read.table("pseudo_combined_tumorCells_UQN_log2_dwdadj_colstd.txt", header = T, sep = "\t", row.names = 1, check.names = F)
 colnames(pseudo_tumorCell) <- gsub("g", "", colnames(pseudo_tumorCell))
 colnames(pseudo_tumorCell) <- gsub("\\.", "_", colnames(pseudo_tumorCell))
 
 table(pseudo_metadata_n73$Sample %in% colnames(pseudo_tumorCell)) ### should be all TRUE n=73
 pseudo_tumorCell_n73 <- pseudo_tumorCell[,colnames(pseudo_tumorCell) %in% pseudo_metadata_n73$Sample]
-pseudo_tumorCell_n73 <- scale(pseudo_tumorCell_n73)
 pseudo_tumorCell_n73 <- medianCtr(pseudo_tumorCell_n73)
 
 intrinsic <- read.table("Human intrinisic wMouseID.txt", header = T, sep = "\t", check.names = F)
