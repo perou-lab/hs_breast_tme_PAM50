@@ -155,7 +155,7 @@ table(pseudo_metadata_n73$Sample %in% colnames(pseudo_tumorCell)) ### should be 
 pseudo_tumorCell_n73 <- pseudo_tumorCell[,colnames(pseudo_tumorCell) %in% pseudo_metadata_n73$Sample]
 pseudo_tumorCell_n73 <- medianCtr(pseudo_tumorCell_n73)
 
-intrinsic <- read.table("Human intrinisic wMouseID.txt", header = T, sep = "\t", check.names = F)
+intrinsic <- read.table("Human intrinisic wMouseID.txt", header = T, sep = "\t", check.names = F) ### PMID 19204204
 pseudo_tumorCell_n73_intrinsic <- pseudo_tumorCell_n73[rownames(pseudo_tumorCell_n73) %in% intrinsic$Name,]
 dim(pseudo_tumorCell_n73_intrinsic)
 ## intrinsic cluster exported and performed hierarchical clustering in Cluster3.0 (centered correlation, centroid linkage); .atr and .gtr files then uploaded to manuscript file directory

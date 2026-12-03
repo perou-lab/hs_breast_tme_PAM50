@@ -22,7 +22,7 @@ pseudo_metadata <- read.table("S_Table_scRNAseq_metadata_bySample.txt", header =
 table(colnames(pseudo_132_allCells) %in% pseudo_metadata$Sample)
 dim(pseudo_132_allCells)
 
-intrinsic <- read.table("Human intrinisic wMouseID.txt", header = T, sep = "\t", check.names = F)
+intrinsic <- read.table("Human intrinisic wMouseID.txt", header = T, sep = "\t", check.names = F) ### PMID 19204204
 
 pseudo_132_allCells_intrinsic <- pseudo_132_allCells[rownames(pseudo_132_allCells) %in% intrinsic$Name,]
 dim(pseudo_132_allCells_intrinsic)
